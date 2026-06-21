@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projetos lluz55</title>
+    <meta name="description" content="Painel de projetos públicos de lluz55 no GitHub.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Navegação principal">
+        <a class="brand" href="#projects">lluz55</a>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Alternar tema">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+        </button>
+      </nav>
+
+      <div class="hero__content">
+        <p class="eyebrow">GitHub public repositories</p>
+        <h1>Projetos, ferramentas e experimentos</h1>
+        <p class="hero__copy">Uma visão navegável dos repositórios públicos, com filtros por linguagem, atividade, métricas e tipo de projeto.</p>
+      </div>
+    </header>
+
+    <main id="projects" class="shell">
+      <section class="metrics" aria-label="Resumo dos repositórios">
+        <article>
+          <span id="totalProjects">0</span>
+          <p>projetos</p>
+        </article>
+        <article>
+          <span id="totalLanguages">0</span>
+          <p>linguagens</p>
+        </article>
+        <article>
+          <span id="totalForks">0</span>
+          <p>forks</p>
+        </article>
+        <article>
+          <span id="totalPages">0</span>
+          <p>sites</p>
+        </article>
+        <article>
+          <span id="totalOld">0</span>
+          <p>antigos</p>
+        </article>
+      </section>
+
+      <section class="workspace" aria-label="Explorar projetos">
+        <aside class="filters" aria-label="Filtros">
+          <div class="field">
+            <label for="searchInput">Busca</label>
+            <input id="searchInput" type="search" placeholder="Nome, categoria, linguagem...">
+          </div>
+
+          <div class="field">
+            <label for="categoryFilter">Categoria</label>
+            <select id="categoryFilter">
+              <option value="">Adicionar categoria</option>
+            </select>
+            <div class="filter-chips" id="categoryChips" aria-label="Categorias selecionadas"></div>
+          </div>
+
+          <div class="field">
+            <label for="languageFilter">Linguagem</label>
+            <select id="languageFilter">
+              <option value="">Adicionar linguagem</option>
+            </select>
+            <div class="filter-chips" id="languageChips" aria-label="Linguagens selecionadas"></div>
+          </div>
+
+          <div class="field">
+            <label for="typeFilter">Tipo</label>
+            <select id="typeFilter">
+              <option value="">Adicionar tipo</option>
+              <option value="source">Próprios</option>
+              <option value="favorite">Favoritos</option>
+              <option value="page">Com site</option>
+              <option value="fork">Forks</option>
+              <option value="old">Antigos</option>
+              <option value="recent">Recentes</option>
+            </select>
+            <div class="filter-chips" id="typeChips" aria-label="Tipos selecionados"></div>
+          </div>
+
+          <div class="field">
+            <label for="starsFilter">Estrelas</label>
+            <select id="starsFilter">
+              <option value="">Adicionar filtro</option>
+              <option value="0">Sem estrelas</option>
+              <option value="1">1 ou mais</option>
+            </select>
+            <div class="filter-chips" id="starsChips" aria-label="Filtros de estrelas selecionados"></div>
+          </div>
+
+          <div class="field">
+            <label for="sortFilter">Ordenação</label>
+            <select id="sortFilter">
+              <option value="updated">Atualizados recentemente</option>
+              <option value="name">Nome</option>
+              <option value="stars">Mais estrelas</option>
+              <option value="created">Criados recentemente</option>
+            </select>
+          </div>
+
+          <button class="clear-button" id="clearFilters" type="button">Limpar filtros</button>
+        </aside>
+
+        <section class="results" aria-live="polite">
+          <div class="results__header">
+            <div>
+              <p class="eyebrow">Resultados</p>
+              <h2 id="resultCount">Carregando...</h2>
+            </div>
+          </div>
+          <div id="projectSections" class="project-sections"></div>
+        </section>
+
+        <aside class="detail" id="detailPanel" aria-label="Detalhes do projeto">
+          <div class="detail__empty" id="detailEmpty">
+            <p>Selecione um projeto para ver detalhes.</p>
+          </div>
+          <article class="detail__content" id="detailContent" hidden></article>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
