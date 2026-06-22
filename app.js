@@ -1,4 +1,31 @@
 const OLD_CUTOFF = new Date("2024-06-21T00:00:00Z");
+const LANGUAGE_COLORS = {
+  "TypeScript": "#3178c6",
+  "JavaScript": "#f1e05a",
+  "Go": "#00add8",
+  "Rust": "#dea584",
+  "Nix": "#7e78d2",
+  "Python": "#3572A5",
+  "Dart": "#00B4AB",
+  "HTML": "#e34c26",
+  "CSS": "#563d7c",
+  "Shell": "#89e051",
+  "C++": "#f34b7d",
+  "C": "#555555",
+  "Kotlin": "#A97BFF",
+  "Vue": "#41B883",
+  "Lua": "#000080",
+  "Odin": "#60A5FA",
+  "V": "#4f87c4",
+  "Swift": "#ffac45",
+  "Objective-C": "#438eff",
+  "CMake": "#DA3434"
+};
+
+function getLanguageColor(language) {
+  return LANGUAGE_COLORS[language] || null;
+}
+
 const state = {
   projects: [],
   filtered: [],
@@ -317,28 +344,30 @@ function renderCard(project) {
   const isFavorite = state.favorites.has(project.name);
   return `
     <article class="card" data-name="${escapeHtml(project.name)}" data-selected="${pressed}" tabindex="0">
-      <div>
+      <div class="card__header">
         <div class="badges">
           ${project.hasPage ? '<span class="badge badge--accent">Site</span>' : ""}
-          ${project.isFork ? '<span class="badge badge--accent">Fork</span>' : ""}
+          ${project.isFork ? '<span class="badge badge--accent-blue">Fork</span>' : ""}
           ${project.isOld ? '<span class="badge badge--danger">Antigo</span>' : ""}
           ${isFavorite ? '<span class="badge badge--favorite">Favorito</span>' : ""}
           ${renderLanguageTag(project.primaryLanguage || "Sem linguagem")}
         </div>
       </div>
-      <div>
+      <div class="card__body">
         <h4>${escapeHtml(project.name)}</h4>
         <p>${escapeHtml(project.summary || project.description)}</p>
       </div>
-      <div class="meta-row">
-        <span>${project.stars} estrelas</span>
-        <span>${project.forks} forks</span>
-        <span>${formatDate(project.updatedAt)}</span>
+      <div class="card__footer">
+        <div class="meta-row">
+          <span class="meta-item" title="Estrelas">${icon("star_small")}${project.stars}</span>
+          <span class="meta-item" title="Forks">${icon("fork")}${project.forks}</span>
+          <span class="meta-item" title="Atualizado em">${icon("calendar")}${formatDate(project.updatedAt)}</span>
+        </div>
+        <span class="card-actions">
+          ${project.hasPage ? `<a class="action-icon site-link" href="${escapeHtml(project.pageUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir site de ${escapeHtml(project.name)}" title="Abrir site" onclick="event.stopPropagation()">${icon("external")}</a>` : ""}
+          <button class="action-icon favorite-card" type="button" data-name="${escapeHtml(project.name)}" aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}" title="${isFavorite ? "Remover favorito" : "Favoritar"}">${icon("star", isFavorite)}</button>
+        </span>
       </div>
-      <span class="card-actions">
-        ${project.hasPage ? `<a class="action-icon site-link" href="${escapeHtml(project.pageUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir site de ${escapeHtml(project.name)}" title="Abrir site" onclick="event.stopPropagation()">${icon("external")}</a>` : ""}
-        <button class="action-icon favorite-card" type="button" data-name="${escapeHtml(project.name)}" aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}" title="${isFavorite ? "Remover favorito" : "Favoritar"}">${icon("star", isFavorite)}</button>
-      </span>
     </article>
   `;
 }
@@ -356,7 +385,7 @@ function renderDetail() {
   els.detailEmpty.hidden = true;
   els.detailContent.hidden = false;
   els.detailContent.innerHTML = `
-    <div>
+    <div class="detail__section">
       <div class="badges">
         <span class="badge badge--accent">${escapeHtml(project.displayGroup)}</span>
         ${project.hasPage ? '<span class="badge badge--accent">GitHub Pages</span>' : ""}
@@ -364,33 +393,74 @@ function renderDetail() {
         ${renderLanguageTag(project.primaryLanguage || "Sem linguagem")}
       </div>
       <h2>${escapeHtml(project.name)}</h2>
-      <p>${escapeHtml(project.description)}</p>
+      <p class="detail__desc">${escapeHtml(project.description)}</p>
     </div>
 
     <div class="detail-grid">
-      <div><strong>${project.stars}</strong><span>Estrelas</span></div>
-      <div><strong>${project.forks}</strong><span>Forks</span></div>
-      <div><strong>${project.watchers}</strong><span>Watchers</span></div>
-      <div><strong>${project.isArchived ? "Sim" : "Não"}</strong><span>Arquivado</span></div>
+      <div class="detail-stat">
+        <span class="detail-stat__icon">${icon("star_small")}</span>
+        <div class="detail-stat__info">
+          <strong>${project.stars}</strong>
+          <span>Estrelas</span>
+        </div>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-stat__icon">${icon("fork")}</span>
+        <div class="detail-stat__info">
+          <strong>${project.forks}</strong>
+          <span>Forks</span>
+        </div>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-stat__icon">${icon("watchers")}</span>
+        <div class="detail-stat__info">
+          <strong>${project.watchers}</strong>
+          <span>Watchers</span>
+        </div>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-stat__icon">${icon("archive")}</span>
+        <div class="detail-stat__info">
+          <strong>${project.isArchived ? "Sim" : "Não"}</strong>
+          <span>Arquivado</span>
+        </div>
+      </div>
     </div>
 
-    <div>
+    <div class="detail__section">
       <p class="eyebrow">Linguagens</p>
       <div class="language-list">
         ${(project.languages.length ? project.languages : ["Sem dados"]).map(renderLanguageTag).join("")}
       </div>
     </div>
 
-    <div>
-      <p class="eyebrow">Datas</p>
-      <div class="meta-row">
-        <span>Criado em ${formatDate(project.createdAt)}</span>
-        <span>Atualizado em ${formatDate(project.updatedAt)}</span>
+    <div class="detail__section">
+      <p class="eyebrow">Linha do tempo</p>
+      <div class="detail-timeline">
+        <div class="detail-timeline__item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-content">
+            <span class="timeline-label">Criado em</span>
+            <span class="timeline-date">${formatDate(project.createdAt)}</span>
+          </div>
+        </div>
+        <div class="detail-timeline__item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-content">
+            <span class="timeline-label">Última atualização</span>
+            <span class="timeline-date">${formatDate(project.updatedAt)}</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="detail-actions">
-      <a class="repo-link" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a>
+      <a class="repo-link" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        Abrir no GitHub
+      </a>
       ${project.hasPage ? `<a class="action-icon action-icon--large repo-link--site" href="${escapeHtml(project.pageUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir site de ${escapeHtml(project.name)}" title="Abrir site">${icon("external")}</a>` : ""}
       <button class="action-icon action-icon--large favorite-detail" type="button" aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}" title="${isFavorite ? "Remover favorito" : "Favoritar"}">${icon("star", isFavorite)}</button>
     </div>
@@ -412,7 +482,9 @@ function renderLanguageTag(language) {
   if (disabled) {
     return `<span class="badge">${escapeHtml(language)}</span>`;
   }
-  return `<button class="badge language-filter" type="button" data-language="${escapeHtml(language)}" title="Filtrar por ${escapeHtml(language)}">${escapeHtml(language)}</button>`;
+  const color = getLanguageColor(language);
+  const dot = color ? `<span class="lang-dot" style="background-color: ${color}"></span>` : "";
+  return `<button class="badge language-filter" type="button" data-language="${escapeHtml(language)}" title="Filtrar por ${escapeHtml(language)}">${dot}${escapeHtml(language)}</button>`;
 }
 
 function addFilterValue(key, value) {
@@ -479,22 +551,65 @@ function toggleGroup(group) {
 function icon(name, filled = false) {
   if (name === "external") {
     return `
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14 5h5v5"></path>
-        <path d="M10 14 19 5"></path>
-        <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"></path>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16">
+        <path d="M14 5h5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        <path d="M10 14 19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
       </svg>
     `;
   }
-
   if (name === "star") {
     return `
-      <svg viewBox="0 0 24 24" aria-hidden="true" ${filled ? 'data-filled="true"' : ""}>
-        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" ${filled ? 'data-filled="true"' : ""}>
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="${filled ? 'currentColor' : 'none'}"></path>
       </svg>
     `;
   }
-
+  if (name === "star_small") {
+    return `
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" class="icon-svg">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+      </svg>
+    `;
+  }
+  if (name === "fork") {
+    return `
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" class="icon-svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="18" cy="18" r="3"></circle>
+        <circle cx="6" cy="6" r="3"></circle>
+        <circle cx="6" cy="18" r="3"></circle>
+        <path d="M18 15V9a4 4 0 0 0-4-4H9"></path>
+        <line x1="6" y1="9" x2="6" y2="15"></line>
+      </svg>
+    `;
+  }
+  if (name === "watchers" || name === "eye") {
+    return `
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" class="icon-svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    `;
+  }
+  if (name === "calendar") {
+    return `
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" class="icon-svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+    `;
+  }
+  if (name === "archive") {
+    return `
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" class="icon-svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <polyline points="21 8 21 21 3 21 3 8"></polyline>
+        <rect x="1" y="3" width="22" height="5"></rect>
+        <line x1="10" y1="12" x2="14" y2="12"></line>
+      </svg>
+    `;
+  }
   return "";
 }
 
