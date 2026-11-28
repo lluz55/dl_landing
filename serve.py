@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import argparse
 import os
+import ipaddress
 import queue
+import sys
 import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -20,6 +22,15 @@ RELOAD_SNIPPET = b"""
 })();
 </script>
 """
+
+
+def is_loopback(host):
+  if host == "localhost":
+    return True
+  try:
+    return ipaddress.ip_address(host.strip("[]")).is_loopback
+  except ValueError:
+    return False
 
 
 def parse_args():
@@ -154,6 +165,13 @@ def main():
     directory = args.default_directory
 
   directory = str(Path(directory).resolve())
+  if not is_loopback(args.host):
+    print(
+      f"WARNING: binding to non-loopback address {args.host!r}: this unauthenticated "
+      "server (and hot reload, if enabled) will be reachable from the network.",
+      file=sys.stderr,
+      flush=True,
+    )
   if args.hot:
     thread = threading.Thread(target=watch, args=(directory, args.poll), daemon=True)
     thread.start()
