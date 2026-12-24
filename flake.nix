@@ -26,7 +26,15 @@
         name = "dl-landing-serve";
         runtimeInputs = [ pkgs.python3 ];
         text = ''
-          exec python3 ${self}/serve.py --default-directory ${sitePackage} "$@"
+          exec python3 ${self}/serve.py --default-directory ${sitePackage} --host 127.0.0.1 --port 8000 "$@"
+        '';
+      };
+
+      devScript = pkgs.writeShellApplication {
+        name = "dl-landing-dev";
+        runtimeInputs = [ pkgs.python3 ];
+        text = ''
+          exec python3 serve.py --default-directory . --hot --port 8000
         '';
       };
 
@@ -51,6 +59,7 @@
         default = sitePackage;
         site = sitePackage;
         serve = serveScript;
+        dev = devScript;
         update = updateScript;
       };
 
@@ -63,6 +72,11 @@
         serve = {
           type = "app";
           program = "${serveScript}/bin/dl-landing-serve";
+        };
+
+        dev = {
+          type = "app";
+          program = "${devScript}/bin/dl-landing-dev";
         };
 
         update = {
@@ -114,7 +128,7 @@
               after = [ "network.target" ];
               serviceConfig = {
                 DynamicUser = true;
-                ExecStart = "${serve}/bin/dl-landing-serve --host ${cfg.host} --port ${toString cfg.port} --directory ${cfg.package}";
+                ExecStart = "${serve}/bin/dl-landing-serve --host ${cfg.host} --port ${toString cfg.port} --directory ${toString cfg.package}";
                 Restart = "on-failure";
                 RestartSec = "5s";
               };

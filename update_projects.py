@@ -4,6 +4,8 @@
 import json
 import subprocess
 import sys
+import urllib.request
+import urllib.error
 from datetime import date
 from pathlib import Path
 
@@ -124,6 +126,19 @@ def write_projects_yaml(data, path):
     path.write_text("".join(lines), encoding="utf-8")
 
 
+def fetch_readme(owner, name):
+    branches = ["main", "master"]
+    for branch in branches:
+        url = f"https://raw.githubusercontent.com/{owner}/{name}/{branch}/README.md"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "dl_landing-sync/1.0"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if resp.status == 200:
+                    return resp.read().decode("utf-8")
+        except (urllib.error.HTTPError, urllib.error.URLError):
+            continue
+    return None
+
 def main():
     print(f"Fetching public repos for {OWNER}...")
     gh_repos = fetch_repos(OWNER)
@@ -141,6 +156,10 @@ def main():
     for name, entry in existing_by_name.items():
         if name in gh_by_name:
             entry.update(dynamic_fields(gh_by_name[name]))
+            if "readme" not in entry:
+                readme = fetch_readme(OWNER, name)
+                if readme:
+                    entry["readme"] = readme
             new_projects_map[name] = entry
             updated += 1
         else:
@@ -148,7 +167,11 @@ def main():
 
     for name, gh_repo in gh_by_name.items():
         if name not in existing_by_name:
-            new_projects_map[name] = new_entry(gh_repo)
+            entry = new_entry(gh_repo)
+            readme = fetch_readme(OWNER, name)
+            if readme:
+                entry["readme"] = readme
+            new_projects_map[name] = entry
             added.append(name)
 
     # Preserve original order, append new repos at the end
