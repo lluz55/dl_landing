@@ -272,7 +272,7 @@ dialog h2 {
   }
 }
 @media (max-width: 700px) {
-  nav > a:not(.brand, .github),
+  nav > a:not(.brand, .github, .switch),
   .art {
     display: none;
   }
@@ -453,7 +453,8 @@ details p {
 :root[data-theme="light"] {
   color-scheme: light;
 }
-#theme {
+#theme,
+.private .switch {
   border: 1px solid var(--line);
   border-radius: 10px;
   display: grid;
@@ -462,7 +463,8 @@ details p {
   height: 42px;
   flex-shrink: 0;
 }
-#theme:hover {
+#theme:hover,
+.private .switch:hover {
   background: var(--line);
 }
 #theme[aria-pressed="true"] .moon,
@@ -556,5 +558,62 @@ article:hover {
 @media (max-width: 760px) {
   nav {
     gap: 10px;
+  }
+}
+.private main {
+  padding: 48px 0;
+  overflow-wrap: anywhere;
+}
+.private main > h1 {
+  margin-bottom: 36px;
+}
+.private h3 {
+  margin-top: 12px;
+}
+.private footer {
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.private footer a {
+  color: var(--blue);
+}
+.private .paper {
+  max-height: none;
+  line-height: 1.7;
+}
+.private .switch svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root[data-theme="dark"] .private .moon,
+:root[data-theme="light"] .private .sun {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme=""] .private .moon {
+    display: none;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme=""] .private .sun {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .private nav {
+    gap: 6px;
+  }
+  .private .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .private .github {
+    padding: 9px;
   }
 }

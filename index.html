@@ -5,11 +5,21 @@
   <title>Lucas Luz — Projetos</title>
   <script>
     // Apply the saved palette before the first paint.
-    try {
-      const theme = localStorage.getItem("dl_landing.theme");
-      if (theme === "dark" || theme === "light")
-        document.documentElement.dataset.theme = theme;
-    } catch {}
+    const incomingTheme = new URLSearchParams(location.search).get("theme");
+    if (incomingTheme === "dark" || incomingTheme === "light") {
+      document.documentElement.dataset.theme = incomingTheme;
+      try {
+        localStorage.setItem("dl_landing.theme", incomingTheme);
+      } catch {}
+      const clean = new URL(location.href);
+      clean.searchParams.delete("theme");
+      history.replaceState(null, "", clean);
+    } else
+      try {
+        const theme = localStorage.getItem("dl_landing.theme");
+        if (theme === "dark" || theme === "light")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
   </script>
   <link rel="stylesheet" href="styles.css" />
   <script defer src="vendor/markdown-it.min.js"></script>
@@ -76,7 +86,11 @@
             d="M131 102 Q121 96 131 90 L215 44 Q225 39 235 44 L319 90 Q329 96 319 102 L235 149 Q225 154 215 149Z"
           />
           <g id="unit">
-            <use href="#tile" y="10" style="fill: light-dark(#bacaff, #202744)" />
+            <use
+              href="#tile"
+              y="10"
+              style="fill: light-dark(#bacaff, #202744)"
+            />
             <use href="#tile" style="fill: light-dark(#edf3ff, #313d6c)" />
           </g>
         </defs>

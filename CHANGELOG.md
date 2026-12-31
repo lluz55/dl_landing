@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## Tema compartilhado
+
+- A área privada usa os estilos da vitrine e mantém a escolha de tema ao entrar pelo GitHub e ao voltar pelo cabeçalho.
+
 ## Contraste do tema escuro
 
 - Nova paleta em grafite, com títulos claros, ilustração adaptada e realce de botões e blocos de código.

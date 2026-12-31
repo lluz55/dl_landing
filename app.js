@@ -235,6 +235,7 @@ function syncThemeButton() {
   const dark = root.dataset.theme
     ? root.dataset.theme === "dark"
     : systemTheme.matches;
+  $(".private-login").search = "?theme=" + (root.dataset.theme || "auto");
   themeButton.setAttribute("aria-pressed", dark);
   themeButton.title = dark ? "Ativar modo claro" : "Ativar modo noturno";
 }

@@ -29,7 +29,7 @@ const cards = catalog
       docs.set(url, { name, source });
       links.push(`<a href="${url}">${file}</a>`);
     }
-    return `<article><small>${onGithub ? "GitHub privado" : "Local"}</small><h2>${escape(name)}</h2><p>${escape(description)}</p><footer>${links.join(" ")}</footer></article>`;
+    return `<article><div class="copy"><small>${onGithub ? "GitHub privado" : "Local"}</small><h3>${escape(name)}</h3><p>${escape(description)}</p><footer>${links.join(" ")}</footer></div></article>`;
   })
   .join("");
 
@@ -50,18 +50,21 @@ async function authorize(cookie, request = fetch) {
   );
 }
 
-function page(content) {
-  return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projetos privados</title>
-  <style>:root{color-scheme:light dark;--accent:light-dark(#3159ed,#a9b8ff);--line:light-dark(#dae0ef,#30333e)}
-  body{font:16px/1.6 system-ui;margin:3em auto;width:min(92%,1060px);background:light-dark(#f9fafc,#101116);color:light-dark(#141e35,#f2f3f8);overflow-wrap:anywhere}
-  nav,footer{display:flex;gap:16px;flex-wrap:wrap}nav{justify-content:space-between}
-  a,small{color:var(--accent);font-weight:600}a{text-decoration:none}a:hover{text-decoration:underline}
-  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-  article{padding:22px;background:light-dark(white,#191b22);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-width:0}
-  h2{font-size:20px;margin:.4em 0}footer{margin-top:auto;font-size:14px}pre,table{display:block;overflow:auto}pre,td,th{padding:10px;border:1px solid var(--line)}img{display:none}</style>
-  <nav><a href="https://lluz55.github.io/dl_landing/">← Vitrine pública</a><a href="${base}">Projetos privados</a><a href="/oauth2/sign_out?rd=%2Foauth2%2Fsign_in">Sair da sessão compartilhada</a></nav>${content}</html>`;
+const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
+function page(content, theme) {
+  const home =
+    "https://lluz55.github.io/dl_landing/" + (theme ? "?theme=" + theme : "");
+  return `<!doctype html><html lang="pt-BR" data-theme="${theme}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projetos privados · Lucas Luz</title>
+  <style>${css}</style>
+  <body class="private">
+  <header><nav>
+  <a class="brand" href="${home}"><b>&lt;/&gt;</b> Lucas Luz</a>
+  <a class="github" href="${home}">Vitrine ↗</a>
+  <a class="github" href="/oauth2/sign_out?rd=%2Foauth2%2Fsign_in" title="Sair da sessão compartilhada" aria-label="Sair da sessão compartilhada">Sair</a>
+  <a class="switch moon" href="?theme=dark" aria-label="Ativar modo noturno" title="Ativar modo noturno"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg></a>
+  <a class="switch sun" href="?theme=light" aria-label="Ativar modo claro" title="Ativar modo claro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></a>
+  </nav></header><main>${content}</main></body></html>`;
 }
-
 function handler(check = authorize) {
   return async (req, res) => {
     res.setHeader("Cache-Control", "private, no-store");
@@ -75,15 +78,33 @@ function handler(check = authorize) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     if (!["GET", "HEAD"].includes(req.method)) return res.writeHead(405).end();
     try {
+      const choice = new URLSearchParams(req.url.split("?")[1]).get("theme");
+      const selected = ["dark", "light", "auto"].includes(choice) ? choice : "";
+      const saved = req.headers.cookie?.match(
+        /(?:^|; *)dl_landing_theme=(dark|light)(?:;|$)/,
+      )?.[1];
+      const theme = selected === "auto" ? "" : selected || saved || "";
       if (!(await check(req.headers.cookie)))
         return res
           .writeHead(302, {
-            Location: "/oauth2/start?rd=" + encodeURIComponent(base),
+            Location:
+              "/oauth2/start?rd=" +
+              encodeURIComponent(base + (selected ? "?theme=" + selected : "")),
           })
           .end();
       const url = base + req.url.split("?")[0].replace(/^\//, "");
+      if (selected)
+        res.setHeader(
+          "Set-Cookie",
+          `dl_landing_theme=${theme}; Path=${base}; Secure; HttpOnly; SameSite=Lax; Max-Age=${theme ? 31536000 : 0}`,
+        );
       if (url === base)
-        return res.end(page(`<h1>Projetos privados</h1><main>${cards}</main>`));
+        return res.end(
+          page(
+            `<small>ÁREA RESTRITA</small><h1>Projetos privados<span>.</span></h1><div id="cards">${cards}</div>`,
+            theme,
+          ),
+        );
       const doc = docs.get(url);
       if (!doc) return res.writeHead(404).end();
       const text = await fs.promises.readFile(doc.source, {
@@ -92,7 +113,8 @@ function handler(check = authorize) {
       });
       res.end(
         page(
-          `<h1>${escape(doc.name)}</h1><article>${md.render(text)}</article>`,
+          `<a class="private-login" href="${base}">← Projetos privados</a><h2>${escape(doc.name)}</h2><section class="paper">${md.render(text)}</section>`,
+          theme,
         ),
       );
     } catch {
