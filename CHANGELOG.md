@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## Modo noturno
+
+- A vitrine e a documentação seguem o tema do sistema até você escolher outro pelo botão no cabeçalho. A preferência fica salva no navegador.
+
 ## Atualização da documentação
 
 - Renderização de Markdown com tabelas, listas, imagens, links e blocos de código.

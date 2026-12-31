@@ -3,6 +3,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Lucas Luz — Projetos</title>
+  <script>
+    // Apply the saved palette before the first paint.
+    try {
+      const theme = localStorage.getItem("dl_landing.theme");
+      if (theme === "dark" || theme === "light")
+        document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script defer src="vendor/markdown-it.min.js"></script>
   <script defer src="app.js"></script>
@@ -24,6 +32,27 @@
         </svg>
         GitHub ↗</a
       >
+      <button id="theme" aria-label="Modo noturno" aria-pressed="false">
+        <svg
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path class="moon" d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z" />
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </g>
+        </svg>
+      </button>
     </nav>
   </header>
   <main>
@@ -32,8 +61,8 @@
         <small>PORTFÓLIO DE SOFTWARE</small>
         <h1>Meus projetos<span>.</span></h1>
         <p>
-          Aplicativos, ferramentas e experimentos que desenvolvo.<br />Explore
-          a documentação e veja o código no GitHub.
+          Aplicativos, ferramentas e experimentos que desenvolvo.<br />Explore a
+          documentação e veja o código no GitHub.
         </p>
       </div>
       <svg class="art" viewBox="0 0 450 260" aria-hidden="true">

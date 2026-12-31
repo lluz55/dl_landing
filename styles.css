@@ -2,10 +2,13 @@
   box-sizing: border-box;
 }
 :root {
-  --blue: #3159ed;
-  --line: #e1e6ee;
-  color: #141e35;
-  background: #f9fafc;
+  color-scheme: light dark;
+  --surface: light-dark(white, #182132);
+  --blue: light-dark(#3159ed, #98b6ff);
+  --action: light-dark(#3159ed, #365bdc);
+  --line: light-dark(#e1e6ee, #33415a);
+  color: light-dark(#141e35, light-dark(#edf2ff, #22324f));
+  background: light-dark(#f9fafc, #0e1420);
   font:
     15px Arial,
     sans-serif;
@@ -18,7 +21,7 @@ p {
   margin: 0;
 }
 header {
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 nav,
@@ -61,7 +64,7 @@ button:hover {
   letter-spacing: -0.8px;
 }
 .brand b {
-  background: var(--blue);
+  background: var(--action);
   color: white;
   padding: 9px;
   border-radius: 11px;
@@ -72,7 +75,7 @@ input {
   border: 1px solid var(--line);
   padding: 11px 17px;
   border-radius: 10px;
-  background: white;
+  background: var(--surface);
 }
 .hero {
   justify-content: space-between;
@@ -80,7 +83,11 @@ input {
 }
 .art {
   width: 42%;
-  background: radial-gradient(#cdd8ed 1px, transparent 1.2px) center/16px 16px;
+  background: radial-gradient(
+      light-dark(#cdd8ed, #394966) 1px,
+      transparent 1.2px
+    )
+    center/16px 16px;
   mask-image: radial-gradient(ellipse, #000 58%, transparent 77%);
 }
 small {
@@ -107,7 +114,7 @@ sup {
   color: var(--blue);
 }
 p {
-  color: #59667c;
+  color: light-dark(#59667c, #b4c1d8);
   line-height: 1.6;
 }
 .hero p {
@@ -145,12 +152,12 @@ footer button {
   padding: 11px 17px;
 }
 #filters button {
-  color: #59667c;
+  color: light-dark(#59667c, #b4c1d8);
 }
 #filters button[aria-pressed="true"],
 #more,
 footer button {
-  background: var(--blue);
+  background: var(--action);
   color: white;
 }
 #cards {
@@ -162,7 +169,7 @@ article,
 dialog {
   border: 1px solid var(--line);
   border-radius: 19px;
-  background: white;
+  background: var(--surface);
   overflow: hidden;
   box-shadow: 0 4px 12px #18264405;
 }
@@ -189,7 +196,7 @@ h3 {
   flex-wrap: wrap;
 }
 .tags span {
-  background: #f0f3f8;
+  background: light-dark(#f0f3f8, #26334a);
   padding: 6px 9px;
   border-radius: 6px;
   font: 12px monospace;
@@ -218,7 +225,7 @@ sup {
 .row {
   padding: 20px 0;
   flex-wrap: wrap;
-  color: #546079;
+  color: light-dark(#546079, #b4c1d8);
 }
 .row div {
   flex: 1;
@@ -227,7 +234,7 @@ sup {
 }
 .row strong {
   font-size: 17px;
-  color: #152039;
+  color: light-dark(#152039, light-dark(#edf2ff, #22324f));
 }
 .row p {
   font-weight: 400;
@@ -270,6 +277,7 @@ dialog h2 {
   }
   nav {
     height: 66px;
+    gap: 10px;
   }
   .hero {
     padding: 50px 0;
@@ -309,7 +317,7 @@ summary {
 }
 details p {
   padding: 10px 14px;
-  background: #edf2ff;
+  background: light-dark(#edf2ff, #22324f);
   border-radius: 9px;
 }
 .docs,
@@ -332,13 +340,13 @@ details p {
   margin: 18px 0;
 }
 .tabs button {
-  background: #eef2ff;
+  background: light-dark(#eef2ff, #22324f);
   padding: 9px;
   border-radius: 7px;
 }
 .tabs button[aria-pressed="true"] {
   color: white;
-  background: var(--blue);
+  background: var(--action);
 }
 #document {
   margin-bottom: 20px;
@@ -348,7 +356,7 @@ details p {
   max-height: 50vh;
   overflow: auto;
   padding: 18px;
-  background: #f6f8fc;
+  background: light-dark(#f6f8fc, #101827);
   border-radius: 10px;
   margin-top: 10px;
 }
@@ -400,7 +408,7 @@ details p {
   height: auto;
 }
 .paper code {
-  background: #e6eaf3;
+  background: light-dark(#e6eaf3, #2b3850);
   padding: 0.15em 0.35em;
   border-radius: 4px;
 }
@@ -419,7 +427,7 @@ details p {
   margin: 1em 0;
   border-left: 4px solid #9bb2ff;
   padding-left: 1em;
-  color: #526078;
+  color: light-dark(#526078, #b4c1d8);
 }
 .paper table {
   border-collapse: collapse;
@@ -427,13 +435,45 @@ details p {
   overflow: auto;
 }
 .paper :is(th, td) {
-  border: 1px solid #cdd5e4;
+  border: 1px solid light-dark(#cdd5e4, #394762);
   padding: 7px 12px;
   text-align: left;
 }
 .paper th {
-  background: #e8edfa;
+  background: light-dark(#e8edfa, #26334a);
 }
 .paper :is(ul, ol) {
   padding-left: 1.5em;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+#theme {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+#theme:hover {
+  background: var(--line);
+}
+#theme[aria-pressed="true"] .moon,
+#theme[aria-pressed="false"] .sun {
+  display: none;
+}
+@media (max-width: 380px) {
+  .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .github {
+    font-size: 12px;
+    gap: 5px;
+  }
 }

@@ -227,3 +227,27 @@ fetch("projects.yaml")
       "Não foi possível carregar os projetos. Recarregue a página.";
     $("#more").hidden = true;
   });
+
+const themeButton = $("#theme");
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+const root = document.documentElement;
+function syncThemeButton() {
+  const dark = root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : systemTheme.matches;
+  themeButton.setAttribute("aria-pressed", dark);
+  themeButton.title = dark ? "Ativar modo claro" : "Ativar modo noturno";
+}
+themeButton.onclick = () => {
+  const theme =
+    themeButton.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+  root.dataset.theme = theme;
+  syncThemeButton();
+  try {
+    localStorage.setItem("dl_landing.theme", theme);
+  } catch {
+    // Keep the selection for this page when storage is disabled.
+  }
+};
+systemTheme.addEventListener("change", syncThemeButton);
+syncThemeButton();
