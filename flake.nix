@@ -18,6 +18,7 @@
           runHook preInstall
           mkdir -p "$out"
           cp index.html styles.css app.js projects.yaml README.md CHANGELOG.md "$out"/
+          cp -r vendor "$out"/
           runHook postInstall
         '';
       };

@@ -139,7 +139,6 @@ button {
 }
 #filters button,
 #more,
-#run,
 footer button {
   font-size: 14px;
   border-radius: 9px;
@@ -150,7 +149,6 @@ footer button {
 }
 #filters button[aria-pressed="true"],
 #more,
-#run,
 footer button {
   background: var(--blue);
   color: white;
@@ -172,109 +170,6 @@ article,
 .copy {
   display: flex;
   flex-direction: column;
-}
-.cover {
-  width: 100%;
-  color: #182038;
-}
-.preview {
-  height: 212px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(130deg, #e6deff, #c8bbff);
-  text-align: left;
-  font-size: 13px;
-  font-weight: 500;
-}
-.preview > div {
-  width: 71%;
-  background: white;
-  border-radius: 14px;
-  box-shadow: 0 11px 25px #172e601f;
-  padding: 19px;
-  transition: transform 0.25s;
-}
-.cover:hover .preview > div {
-  transform: translateY(-4px);
-}
-.preview strong {
-  display: block;
-  font-size: 24px;
-  margin: 7px 0;
-  letter-spacing: -1px;
-}
-.preview svg {
-  display: block;
-  width: 100%;
-}
-.balance {
-  transform: rotate(-4deg);
-}
-.image_tagger {
-  background: linear-gradient(140deg, #d4f4ed, #99dfd2);
-}
-.preview .photo {
-  padding: 5px;
-  position: relative;
-  transform: rotate(4deg);
-}
-.photo svg {
-  border-radius: 10px;
-}
-i {
-  position: absolute;
-  left: 29%;
-  top: 9%;
-  background: #1c3144;
-  color: white;
-  font: 11px Arial;
-  padding: 5px 8px;
-  border-radius: 5px;
-}
-i + i {
-  left: 65%;
-  top: 27%;
-}
-.dl_share_p2p {
-  background: linear-gradient(135deg, #d5e9ff, #a1c5ff);
-}
-.transfer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.transfer b {
-  background: #e4edff;
-  color: var(--blue);
-  padding: 9px;
-  border-radius: 9px;
-  font-size: 25px;
-}
-.transfer div {
-  flex: 1;
-}
-em {
-  float: right;
-  font-style: normal;
-  color: var(--blue);
-}
-meter {
-  display: block;
-  width: 100%;
-  height: 17px;
-  margin: 6px 0;
-}
-meter::-webkit-meter-optimum-value {
-  background: var(--blue);
-}
-.battery_up {
-  background: #ffe6aa;
-}
-.dl_store {
-  background: #ffd6ca;
-}
-.dl_conn {
-  background: #c6ecef;
 }
 .copy {
   padding: 23px;
@@ -357,14 +252,6 @@ dialog::backdrop {
 dialog h2 {
   margin: 15px 0 8px;
 }
-dialog .preview {
-  border-radius: 15px;
-  margin: 18px 0;
-}
-#run {
-  width: 100%;
-  margin-bottom: 20px;
-}
 @media (max-width: 950px) {
   #cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -374,9 +261,6 @@ dialog .preview {
   }
   .art {
     width: 37%;
-  }
-  .preview > div {
-    max-width: 270px;
   }
 }
 @media (max-width: 700px) {
@@ -408,14 +292,8 @@ dialog .preview {
   input {
     width: 100%;
   }
-  .preview > div {
-    width: 80%;
-  }
   dialog {
     padding: 20px;
-  }
-  dialog .preview > div {
-    width: 92%;
   }
   footer {
     flex-wrap: wrap;
@@ -439,10 +317,6 @@ details p {
 .tabs button {
   color: var(--blue);
   font-size: 14px;
-}
-.copy .docs {
-  align-self: flex-start;
-  margin-bottom: 17px;
 }
 .reader {
   width: min(94%, 830px);
@@ -471,7 +345,6 @@ details p {
   line-height: 1.55;
 }
 .paper {
-  white-space: pre-wrap;
   max-height: 50vh;
   overflow: auto;
   padding: 18px;
@@ -479,11 +352,88 @@ details p {
   border-radius: 10px;
   margin-top: 10px;
 }
+.copy .app-link {
+  margin-bottom: 16px;
+}
+.app-link {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+.copy footer {
+  flex-wrap: wrap;
+}
+.copy footer .docs {
+  color: white;
+}
+.paper.plaintext {
+  white-space: pre-wrap;
+}
+.paper :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.2em 0 0.5em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.paper h1 {
+  font-size: 1.75em;
+}
+.paper h2 {
+  font-size: 1.4em;
+}
 .paper h3 {
-  font-size: 18px;
-  letter-spacing: 0;
-  margin: 10px 0;
+  font-size: 1.2em;
+}
+.paper > :first-child {
+  margin-top: 0;
+}
+.paper p {
+  color: inherit;
+  margin: 0.8em 0;
+}
+.paper a {
+  display: inline;
+  font-size: inherit;
+  text-decoration: underline;
+}
+.paper img {
+  max-width: 100%;
+  height: auto;
 }
 .paper code {
+  background: #e6eaf3;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}
+.paper pre {
+  overflow: auto;
+  background: #182238;
+  color: #f4f6fa;
+  padding: 15px;
+  border-radius: 8px;
+}
+.paper pre code {
+  background: none;
+  padding: 0;
+}
+.paper blockquote {
+  margin: 1em 0;
+  border-left: 4px solid #9bb2ff;
+  padding-left: 1em;
+  color: #526078;
+}
+.paper table {
+  border-collapse: collapse;
   display: block;
+  overflow: auto;
+}
+.paper :is(th, td) {
+  border: 1px solid #cdd5e4;
+  padding: 7px 12px;
+  text-align: left;
+}
+.paper th {
+  background: #e8edfa;
+}
+.paper :is(ul, ol) {
+  padding-left: 1.5em;
 }

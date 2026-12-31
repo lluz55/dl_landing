@@ -1,6 +1,11 @@
 # Histórico de alterações
 
-## Ainda não publicado
+## Atualização da documentação
+
+- Renderização de Markdown com tabelas, listas, imagens, links e blocos de código.
+- Remoção das simulações. Os links dos aplicativos ficam diretamente nos cartões.
+
+## Vitrine inicial
 
 ### Vitrine
 
