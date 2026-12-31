@@ -3,14 +3,15 @@
 }
 :root {
   color-scheme: light dark;
-  --surface: light-dark(white, #182132);
-  --blue: light-dark(#3159ed, #98b6ff);
-  --action: light-dark(#3159ed, #365bdc);
-  --line: light-dark(#e1e6ee, #33415a);
-  color: light-dark(#141e35, light-dark(#edf2ff, #22324f));
-  background: light-dark(#f9fafc, #0e1420);
+  --soft: light-dark(#3159ed, #292f49);
+  --surface: light-dark(white, #191b22);
+  --blue: light-dark(#3159ed, #a9b8ff);
+  --action: light-dark(#3159ed, #a9b8ff);
+  --line: light-dark(#e1e6ee, #30333e);
+  color: light-dark(#141e35, #f2f3f8);
+  background: light-dark(#f9fafc, #101116);
   font:
-    15px Arial,
+    15px system-ui,
     sans-serif;
 }
 body,
@@ -65,7 +66,7 @@ button:hover {
 }
 .brand b {
   background: var(--action);
-  color: white;
+  color: light-dark(white, #10152c);
   padding: 9px;
   border-radius: 11px;
   font: 700 17px monospace;
@@ -84,7 +85,7 @@ input {
 .art {
   width: 42%;
   background: radial-gradient(
-      light-dark(#cdd8ed, #394966) 1px,
+      light-dark(#cdd8ed, #363948) 1px,
       transparent 1.2px
     )
     center/16px 16px;
@@ -106,7 +107,7 @@ small:before {
 }
 h1 {
   font-size: clamp(44px, 5.7vw, 79px);
-  letter-spacing: -0.066em;
+  letter-spacing: -0.045em;
   margin: 15px 0;
 }
 h1 span,
@@ -114,7 +115,7 @@ sup {
   color: var(--blue);
 }
 p {
-  color: light-dark(#59667c, #b4c1d8);
+  color: light-dark(#59667c, #b8bbc9);
   line-height: 1.6;
 }
 .hero p {
@@ -152,13 +153,13 @@ footer button {
   padding: 11px 17px;
 }
 #filters button {
-  color: light-dark(#59667c, #b4c1d8);
+  color: light-dark(#59667c, #b8bbc9);
 }
 #filters button[aria-pressed="true"],
 #more,
 footer button {
   background: var(--action);
-  color: white;
+  color: light-dark(white, #10152c);
 }
 #cards {
   display: grid;
@@ -171,7 +172,7 @@ dialog {
   border-radius: 19px;
   background: var(--surface);
   overflow: hidden;
-  box-shadow: 0 4px 12px #18264405;
+  box-shadow: 0 5px 20px light-dark(#18264405, #0002);
 }
 article,
 .copy {
@@ -196,7 +197,7 @@ h3 {
   flex-wrap: wrap;
 }
 .tags span {
-  background: light-dark(#f0f3f8, #26334a);
+  background: light-dark(#f0f3f8, #252832);
   padding: 6px 9px;
   border-radius: 6px;
   font: 12px monospace;
@@ -225,7 +226,7 @@ sup {
 .row {
   padding: 20px 0;
   flex-wrap: wrap;
-  color: light-dark(#546079, #b4c1d8);
+  color: light-dark(#546079, #b8bbc9);
 }
 .row div {
   flex: 1;
@@ -234,7 +235,7 @@ sup {
 }
 .row strong {
   font-size: 17px;
-  color: light-dark(#152039, light-dark(#edf2ff, #22324f));
+  color: light-dark(#152039, #f2f3f8);
 }
 .row p {
   font-weight: 400;
@@ -247,7 +248,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: #0e183c88;
+  background: light-dark(#0e183c88, #050609bb);
   backdrop-filter: blur(5px);
 }
 .close {
@@ -317,7 +318,7 @@ summary {
 }
 details p {
   padding: 10px 14px;
-  background: light-dark(#edf2ff, #22324f);
+  background: #f2f3f8;
   border-radius: 9px;
 }
 .docs,
@@ -340,12 +341,12 @@ details p {
   margin: 18px 0;
 }
 .tabs button {
-  background: light-dark(#eef2ff, #22324f);
+  background: light-dark(#eef2ff, #252941);
   padding: 9px;
   border-radius: 7px;
 }
 .tabs button[aria-pressed="true"] {
-  color: white;
+  color: light-dark(white, #10152c);
   background: var(--action);
 }
 #document {
@@ -356,7 +357,7 @@ details p {
   max-height: 50vh;
   overflow: auto;
   padding: 18px;
-  background: light-dark(#f6f8fc, #101827);
+  background: light-dark(#f6f8fc, #12141b);
   border-radius: 10px;
   margin-top: 10px;
 }
@@ -372,7 +373,8 @@ details p {
   flex-wrap: wrap;
 }
 .copy footer .docs {
-  color: white;
+  background: var(--soft);
+  color: light-dark(white, #c3ceff);
 }
 .paper.plaintext {
   white-space: pre-wrap;
@@ -408,13 +410,13 @@ details p {
   height: auto;
 }
 .paper code {
-  background: light-dark(#e6eaf3, #2b3850);
+  background: light-dark(#e6eaf3, #292d3b);
   padding: 0.15em 0.35em;
   border-radius: 4px;
 }
 .paper pre {
   overflow: auto;
-  background: #182238;
+  background: light-dark(#182238, #090a0f);
   color: #f4f6fa;
   padding: 15px;
   border-radius: 8px;
@@ -427,7 +429,7 @@ details p {
   margin: 1em 0;
   border-left: 4px solid #9bb2ff;
   padding-left: 1em;
-  color: light-dark(#526078, #b4c1d8);
+  color: light-dark(#526078, #b8bbc9);
 }
 .paper table {
   border-collapse: collapse;
@@ -435,12 +437,12 @@ details p {
   overflow: auto;
 }
 .paper :is(th, td) {
-  border: 1px solid light-dark(#cdd5e4, #394762);
+  border: 1px solid light-dark(#cdd5e4, #383c49);
   padding: 7px 12px;
   text-align: left;
 }
 .paper th {
-  background: light-dark(#e8edfa, #26334a);
+  background: light-dark(#e8edfa, #252832);
 }
 .paper :is(ul, ol) {
   padding-left: 1.5em;
@@ -489,4 +491,70 @@ details p {
 }
 .private-login:hover {
   text-decoration: underline;
+}
+body {
+  background: radial-gradient(
+    ellipse 520px 320px at 71% 190px,
+    light-dark(transparent, #5965d91c),
+    transparent
+  );
+}
+header {
+  background: light-dark(white, #14151b);
+}
+.art g[fill="white"],
+.art circle {
+  fill: light-dark(white, #202639);
+}
+.art g[stroke="#3866f5"] {
+  stroke: light-dark(#3866f5, #b1bfff);
+}
+.art g[stroke="#adc3ff"],
+.art g[stroke="#769aff"] {
+  stroke: light-dark(#91adff, #536499);
+}
+.art #blue stop:first-child {
+  stop-color: light-dark(#719fff, #94aaff);
+}
+.art #blue stop:last-child {
+  stop-color: light-dark(#2444e5, #5250dd);
+}
+.tags span {
+  color: light-dark(#34415c, #c8cbd9);
+}
+input {
+  color: inherit;
+}
+input::placeholder {
+  color: light-dark(#616c80, #a5a9bb);
+}
+.copy footer .docs:hover,
+#more:hover,
+.tabs button:hover {
+  background: light-dark(#2648c3, #c5cfff);
+  color: light-dark(white, #11162d);
+}
+article:hover {
+  border-color: light-dark(#bcc9e4, #4b526b);
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.paper {
+  line-height: 1.7;
+}
+.paper a {
+  text-underline-offset: 3px;
+}
+.paper code {
+  color: light-dark(#303952, #d1d7ff);
+}
+.paper pre code {
+  color: inherit;
+}
+@media (max-width: 760px) {
+  nav {
+    gap: 10px;
+  }
 }

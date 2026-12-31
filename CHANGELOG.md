@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## Contraste do tema escuro
+
+- Nova paleta em grafite, com títulos claros, ilustração adaptada e realce de botões e blocos de código.
+
 ## Área privada
 
 - Acesso pelo GitHub em uma área separada, com verificação da sessão para cada documento.

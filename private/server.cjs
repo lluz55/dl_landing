@@ -52,12 +52,12 @@ async function authorize(cookie, request = fetch) {
 
 function page(content) {
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projetos privados</title>
-  <style>:root{color-scheme:light dark;--accent:light-dark(#3159ed,#98b6ff);--line:light-dark(#dae0ef,#33415a)}
-  body{font:16px/1.6 system-ui;margin:3em auto;width:min(92%,1060px);background:light-dark(#f9fafc,#0e1420);color:light-dark(#141e35,#edf2ff);overflow-wrap:anywhere}
+  <style>:root{color-scheme:light dark;--accent:light-dark(#3159ed,#a9b8ff);--line:light-dark(#dae0ef,#30333e)}
+  body{font:16px/1.6 system-ui;margin:3em auto;width:min(92%,1060px);background:light-dark(#f9fafc,#101116);color:light-dark(#141e35,#f2f3f8);overflow-wrap:anywhere}
   nav,footer{display:flex;gap:16px;flex-wrap:wrap}nav{justify-content:space-between}
   a,small{color:var(--accent);font-weight:600}a{text-decoration:none}a:hover{text-decoration:underline}
   main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-  article{padding:22px;background:light-dark(white,#182132);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-width:0}
+  article{padding:22px;background:light-dark(white,#191b22);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-width:0}
   h2{font-size:20px;margin:.4em 0}footer{margin-top:auto;font-size:14px}pre,table{display:block;overflow:auto}pre,td,th{padding:10px;border:1px solid var(--line)}img{display:none}</style>
   <nav><a href="https://lluz55.github.io/dl_landing/">← Vitrine pública</a><a href="${base}">Projetos privados</a><a href="/oauth2/sign_out?rd=%2Foauth2%2Fsign_in">Sair da sessão compartilhada</a></nav>${content}</html>`;
 }
