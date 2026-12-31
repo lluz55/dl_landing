@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## Área privada
+
+- Acesso pelo GitHub em uma área separada, com verificação da sessão para cada documento.
+
 ## Modo noturno
 
 - A vitrine e a documentação seguem o tema do sistema até você escolher outro pelo botão no cabeçalho. A preferência fica salva no navegador.

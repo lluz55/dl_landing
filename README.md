@@ -17,3 +17,11 @@ Com a CLI do GitHub autenticada, execute `python3 update_projects.py`. O script 
 ## Publicação
 
 Sirva index.html, styles.css, app.js, projects.yaml, README.md e CHANGELOG.md junto com a pasta vendor no mesmo diretório. O pacote Nix inclui esses arquivos. O leitor usa [markdown-it 15.3.0](https://github.com/markdown-it/markdown-it) com HTML bruto desativado. O navegador não precisa de credenciais.
+
+## Área privada
+
+O link de acesso abre um serviço separado do GitHub Pages. O proxy OAuth do GitHub valida a sessão em cada requisição. O servidor verifica a identidade do proprietário antes de mostrar o catálogo ou ler documentos. A sessão é compartilhada com o serviço de login da máquina.
+
+Mantenha o catálogo em `~/.config/dl-landing/catalog.json` com permissão 0600. Cada entrada tem o formato `[nomeDaPasta, descrição, possuiGitHub]`. Nunca copie esse arquivo ou documentos privados para o site público.
+
+Instale `private/server.cjs` e `vendor/markdown-it.min.js` juntos em um diretório fora do site. Execute com Node.js 22 ou superior como usuário dono dos projetos. O processo escuta no loopback, porta 4192. O proxy HTTPS deve remover o prefixo `/dl-landing` antes de encaminhar a requisição. O oauth2-proxy local na porta 4180 deve usar o provedor GitHub e restringir o acesso ao proprietário. Reinicie o serviço após editar o catálogo.

@@ -477,3 +477,16 @@ details p {
     gap: 5px;
   }
 }
+.private-login {
+  width: fit-content;
+  margin: 0 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.private-login svg {
+  flex-shrink: 0;
+}
+.private-login:hover {
+  text-decoration: underline;
+}
