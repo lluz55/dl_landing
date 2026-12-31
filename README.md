@@ -28,6 +28,8 @@ Sirva index.html, styles.css, app.js, projects.yaml, README.md e CHANGELOG.md ju
 
 O link de acesso abre um serviço separado do GitHub Pages. O proxy OAuth do GitHub valida a sessão em cada requisição. O servidor verifica a identidade do proprietário antes de mostrar o catálogo ou ler documentos. A sessão é compartilhada com o serviço de login da máquina.
 
+A área privada usa a linguagem visual da prévia Material 3, com folha de estilos própria (`private/styles.css`), temas claro e escuro pelo seletor no cabeçalho e fonte Roboto Flex embutida na página. Ela não depende do CSS da vitrine pública e mantém a CSP sem scripts.
+
 Mantenha o catálogo em `~/.config/dl-landing/catalog.json` com permissão 0600. Cada entrada tem o formato `[nomeDaPasta, descrição, possuiGitHub]`. Nunca copie esse arquivo ou documentos privados para o site público.
 
-Instale `private/server.cjs`, `styles.css` e `vendor/markdown-it.min.js` juntos em um diretório fora do site. Execute com Node.js 22 ou superior como usuário dono dos projetos. O processo escuta no loopback, porta 4192. O proxy HTTPS deve remover o prefixo `/dl-landing` antes de encaminhar a requisição. O oauth2-proxy local na porta 4180 deve usar o provedor GitHub e restringir o acesso ao proprietário. Reinicie o serviço após editar o catálogo.
+Instale `private/server.cjs`, `private/styles.css`, `vendor/markdown-it.min.js`, `vendor/roboto-flex-latin.woff2` e `vendor/roboto-flex.OFL.txt` juntos em um diretório fora do site (os arquivos ficam na raiz desse diretório). Execute com Node.js 22 ou superior como usuário dono dos projetos. O processo escuta no loopback, porta 4192. O proxy HTTPS deve remover o prefixo `/dl-landing` antes de encaminhar a requisição. O oauth2-proxy local na porta 4180 deve usar o provedor GitHub e restringir o acesso ao proprietário. Reinicie o serviço após editar o catálogo.
