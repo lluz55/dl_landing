@@ -1,0 +1,15 @@
+# Histórico de alterações
+
+## Ainda não publicado
+
+### Vitrine
+
+- Seis demonstrações interativas com dados de exemplo.
+- Busca no catálogo, filtros nos destaques e identificação de forks.
+- Exemplos de uso e links para os aplicativos publicados.
+
+### Documentação
+
+- Leitor de README, changelog, licença e guias disponíveis na raiz dos repositórios.
+- Acesso às versões publicadas e ao histórico de commits.
+- Índice de documentos atualizado junto com o catálogo do GitHub.

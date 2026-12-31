@@ -25,6 +25,11 @@ query($owner: String!, $after: String) {
       nodes {
         name
         url
+        description
+        root: object(expression: "HEAD:") {
+          ... on Tree { entries { name type } }
+        }
+        latestRelease { url }
         stargazerCount
         forkCount
         watchers { totalCount }
@@ -82,8 +87,21 @@ def fetch_repos(owner):
     return repos
 
 
+def documents(repo):
+    if repo["name"] == "dl_landing":
+        return ["README.md", "CHANGELOG.md"]
+    names = {"readme", "changelog", "changes", "history", "license", "licence",
+             "contributing", "security", "install", "usage", "authors", "news"}
+    files = [entry["name"] for entry in (repo["root"] or {}).get("entries", [])
+             if entry["type"] == "blob" and Path(entry["name"]).stem.lower() in names
+             and Path(entry["name"]).suffix.lower() in {"", ".md", ".txt", ".rst", ".markdown"}]
+    return sorted(files, key=lambda name: (not name.lower().startswith("readme"), name))
+
+
 def dynamic_fields(gh_repo):
     return {
+        "documents": documents(gh_repo),
+        "release": (gh_repo["latestRelease"] or {}).get("url"),
         "languages": [lang["name"] for lang in gh_repo["languages"]["nodes"]],
         "primaryLanguage": gh_repo["primaryLanguage"]["name"] if gh_repo["primaryLanguage"] else None,
         "stars": gh_repo["stargazerCount"],
@@ -100,7 +118,7 @@ def new_entry(gh_repo):
     return {
         "name": gh_repo["name"],
         "url": gh_repo["url"],
-        "description": "",
+        "description": gh_repo.get("description") or "",
         "summary": "",
         "category": "",
         **dynamic_fields(gh_repo),
