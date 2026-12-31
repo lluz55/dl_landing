@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## Prévia Material 3
+
+- Nova versão alternativa da vitrine em `m3.html`, com Material 3 Expressivo, temas claro e escuro, cartas animadas, filtros, catálogo pesquisável, dock mobile e leitor de documentação.
+- A versão padrão em `index.html` permanece inalterada. A prévia usa arquivos, tokens e chave de tema próprios, além da fonte Roboto Flex localizada em `vendor/`.
+
 ## Tema compartilhado
 
 - A área privada usa os estilos da vitrine e mantém a escolha de tema ao entrar pelo GitHub e ao voltar pelo cabeçalho.
