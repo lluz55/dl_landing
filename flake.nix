@@ -17,7 +17,7 @@
         installPhase = ''
           runHook preInstall
           mkdir -p "$out"
-          cp index.html styles.css app.js m3.html m3.css m3.js projects.yaml README.md CHANGELOG.md "$out"/
+          cp index.html styles.css app.js m3.html projects.yaml README.md CHANGELOG.md "$out"/
           cp -r vendor "$out"/
           runHook postInstall
         '';

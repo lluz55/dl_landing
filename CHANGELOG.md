@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## Vitrine em Material 3
+
+- O frontend Material 3 Expressivo passa a ser a página inicial (`index.html`, `styles.css` e `app.js`), com temas claro e escuro, cartões animados, filtros, catálogo pesquisável, dock mobile e leitor de documentação.
+- A preferência de tema passa a usar `dl_landing.theme` e migra automaticamente a escolha feita na prévia (`dl_landing_m3.theme`) ou na versão anterior.
+- O antigo endereço `/m3.html` redireciona para a página inicial, preservando parâmetros e âncoras.
+
 ## Área privada em Material 3
 
 - A área privada foi redesenhada com a linguagem da prévia Material 3 Expressivo: cabeçalho flutuante, hero com resumo do acervo, cartões coloridos por projeto, leitor de documentos e rodapé, com temas claro e escuro.
